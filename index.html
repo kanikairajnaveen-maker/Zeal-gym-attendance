@@ -1,42 +1,45 @@
-<!DOCTYPE html>
+<body>
+<h2>tml>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gym Attendance</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gym Attendance</title>
 
-    pkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 500px;
-            margin: auto;
-            padding: 20px;
-            text-align: center;
-        }
+<style>
+body{
+    font-family:Arial,sans-serif;
+    max-width:500px;
+    margin:auto;
+    padding:20px;
+    text-align:center;
+}
 
-        input {
-            width: 95%;
-            padding: 12px;
-            margin: 8px 0;
-        }
+input{
+    width:95%;
+    padding:12px;
+    margin:8px 0;
+}
 
-        #reader {
-            margin-top: 20px;
-        }
+#reader{
+    margin-top:20px;
+}
 
-        .success {
-            color: green;
-            font-weight: bold;
-        }
+.success{
+    color:green;
+    font-weight:bold;
+}
 
-        .error {
-            color: red;
-            font-weight: bold;
-        }
-    </style>
+.error{
+    color:red;
+    font-weight:bold;
+}
+</style>
+
 </head>
+
 <body>
 
 <h2>🏋️ Gym Attendance</h2>
@@ -56,9 +59,9 @@ const API_URL =
 
 let scanned = false;
 
-function onScanSuccess(decodedText) {
+function onScanSuccess(decodedText){
 
-    if (scanned) return;
+    if(scanned) return;
 
     const memberId =
         document.getElementById("memberId").value;
@@ -66,35 +69,36 @@ function onScanSuccess(decodedText) {
     const memberName =
         document.getElementById("memberName").value;
 
-    if (!memberId || !memberName) {
+    if(!memberId || !memberName){
 
         document.getElementById("message").innerHTML =
-            "<span class='error'>Enter Member ID and Member Name</span>";
+        "<span class='error'>Enter Member ID and Member Name</span>";
 
         return;
     }
 
     scanned = true;
 
-    fetch(API_URL, {
-        method: "POST",
-        body: JSON.stringify({
-            memberId: memberId,
-            memberName: memberName,
-            qr: decodedText
+    fetch(API_URL,{
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body:JSON.stringify({
+            memberId:memberId,
+            memberName:memberName,
+            qr:decodedText
         })
     })
     .then(response => response.text())
-    .then(result => {
+    .then(data => {
 
         document.getElementById("message").innerHTML =
-            "<span class='success'>✅ Attendance Marked Successfully</span>";
+        "<span class='success'>✅ Attendance Marked Successfully</span>";
 
-        console.log(result);
-
-        setTimeout(() => {
-            scanned = false;
-        }, 3000);
+        setTimeout(()=>{
+            scanned=false;
+        },3000);
 
     })
     .catch(error => {
@@ -102,17 +106,17 @@ function onScanSuccess(decodedText) {
         console.error(error);
 
         document.getElementById("message").innerHTML =
-            "<span class='error'>❌ Error Marking Attendance</span>";
+        "<span class='error'>❌ Error Marking Attendance</span>";
 
-        scanned = false;
+        scanned=false;
     });
 }
 
 const scanner = new Html5QrcodeScanner(
     "reader",
     {
-        fps: 10,
-        qrbox: 250
+        fps:10,
+        qrbox:250
     }
 );
 
