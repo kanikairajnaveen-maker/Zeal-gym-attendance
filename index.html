@@ -1,128 +1,38 @@
-<body>
-<h2>tml>
+
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gym Attendance</title>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Zeal Health & Fitness Studio</title>
 
-https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
-
-<style>
-body{
-    font-family:Arial,sans-serif;
-    max-width:500px;
-    margin:auto;
-    padding:20px;
-    text-align:center;
-}
-
-input{
-    width:95%;
-    padding:12px;
-    margin:8px 0;
-}
-
-#reader{
-    margin-top:20px;
-}
-
-.success{
-    color:green;
-    font-weight:bold;
-}
-
-.error{
-    color:red;
-    font-weight:bold;
-}
-</style>
-
+   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<h2>🏋️ Gym Attendance</h2>
+<div class="container">
 
-<input type="text" id="memberId" placeholder="Member ID">
+   <h1>🏋️ ZEAL HEALTH & FITNESS STUDIO</h1>
 
-<input type="text" id="memberName" placeholder="Member Name">
+   <h2>Member Attendance</h2>
 
-<div id="reader"></div>
+   <input
+       type="tel"
+       id="mobile"
+       placeholder="Enter Mobile Number"
+       maxlength="10">
 
-<p id="message"></p>
+   <button onclick="markAttendance()">
+       Mark Attendance
+   </button>
 
-<script>
+   <div id="message"></div>
 
-const API_URL =
-"https://script.google.com/macros/s/AKfycbw6J7YVXfzUul2VBKe7PtIqD1vUR5BER5btX0UwMkbsubG6hs-3gkpKH5xhR-DRFP45dw/exec";
+</div>
 
-let scanned = false;
-
-function onScanSuccess(decodedText){
-
-    if(scanned) return;
-
-    const memberId =
-        document.getElementById("memberId").value;
-
-    const memberName =
-        document.getElementById("memberName").value;
-
-    if(!memberId || !memberName){
-
-        document.getElementById("message").innerHTML =
-        "<span class='error'>Enter Member ID and Member Name</span>";
-
-        return;
-    }
-
-    scanned = true;
-
-    fetch(API_URL,{
-        method:"POST",
-        headers:{
-            "Content-Type":"application/json"
-        },
-        body:JSON.stringify({
-            memberId:memberId,
-            memberName:memberName,
-            qr:decodedText
-        })
-    })
-    .then(response => response.text())
-    .then(data => {
-
-        document.getElementById("message").innerHTML =
-        "<span class='success'>✅ Attendance Marked Successfully</span>";
-
-        setTimeout(()=>{
-            scanned=false;
-        },3000);
-
-    })
-    .catch(error => {
-
-        console.error(error);
-
-        document.getElementById("message").innerHTML =
-        "<span class='error'>❌ Error Marking Attendance</span>";
-
-        scanned=false;
-    });
-}
-
-const scanner = new Html5QrcodeScanner(
-    "reader",
-    {
-        fps:10,
-        qrbox:250
-    }
-);
-
-scanner.render(onScanSuccess);
-
-</script>
+<script src="script.js"></script>
 
 </body>
 </html>
+
